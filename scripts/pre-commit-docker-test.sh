@@ -330,6 +330,16 @@ else
     exit 1
 fi
 
+# ── Test: hub subscription keepalive ──────────────────────────────────────
+echo "🧪 Running hub subscription keepalive tests..."
+docker cp tests/run_subscribe_keepalive_tests.py ha-test:/tmp/tests/run_subscribe_keepalive_tests.py > /dev/null
+if docker exec ha-test python3 /tmp/tests/run_subscribe_keepalive_tests.py; then
+    echo "✅ Hub subscription keepalive tests passed"
+else
+    echo "❌ ERROR: Hub subscription keepalive tests failed"
+    exit 1
+fi
+
 # ── Test: MQTT parser regressions ─────────────────────────────────────────
 echo "🧪 Running MQTT parser regression tests..."
 docker cp tests/run_mqtt_parser_tests.py ha-test:/tmp/tests/run_mqtt_parser_tests.py > /dev/null

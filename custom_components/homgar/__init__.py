@@ -10,7 +10,7 @@ from homeassistant import config_entries
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.event import async_call_later
+from homeassistant.helpers.event import async_call_later, async_track_time_interval
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
@@ -35,10 +35,66 @@ _LOGGER = logging.getLogger(__name__)
 PLATFORMS: list[str] = ["sensor", "binary_sensor", "valve", "switch", "number", "image"]
 _MQTT_RENEWAL_BACKOFF_SECONDS = (30, 60, 300, 900)
 
+# The cloud keeps multipleDeviceStatus current only while a hub has a live
+# subscriber; one subscribeStatus call holds that for 16-32 minutes (issue #19).
+# The MQTT renewal chain normally re-subscribes every ~8.5 minutes, so the
+# keepalive below only steps in when that chain has stopped or never started.
+# Worst case between subscribes: interval + max age = 15 minutes.
+_SUBSCRIBE_KEEPALIVE_INTERVAL = timedelta(minutes=5)
+_SUBSCRIBE_KEEPALIVE_MAX_AGE_SECONDS = 10 * 60
+
 
 def _select_mqtt_subscription_hid(hubs: list[dict], hids: list) -> int | str | None:
     """Prefer a selected home that actually has a hub for MQTT subscription."""
     return next((hub.get("hid") for hub in hubs if hub.get("hid")), hids[0] if hids else None)
+
+
+async def _async_subscription_keepalive(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Re-subscribe to the hubs when nothing else has done so recently.
+
+    Without a live subscriber the cloud stops updating the current values that
+    multipleDeviceStatus returns, and sensors freeze while the RainPoint app is
+    closed (issue #19). The MQTT renewal chain is the normal source of
+    subscribes, but it stops for good if the startup subscribe fails, if a
+    renewal reply carries no ``expire``, or if MQTT never started. This runs on
+    a fixed interval and covers all three.
+    """
+    entry_data = hass.data.get(DOMAIN, {}).get(entry.entry_id)
+    if not entry_data:
+        return
+    client = entry_data.get("client")
+    coordinator = entry_data.get("coordinator")
+    if not client or not coordinator:
+        return
+
+    last_ok = getattr(client, "last_subscribe_status_ok", None)
+    if last_ok is not None and time.monotonic() - last_ok < _SUBSCRIBE_KEEPALIVE_MAX_AGE_SECONDS:
+        return
+
+    if entry_data.get("mqtt_client") is not None:
+        # A bare subscribeStatus would issue new session credentials under the
+        # running MQTT client, so renew the client instead. That also restarts
+        # the renewal chain. A pending retry is already a live chain: leave it.
+        if int(entry_data.get("_mqtt_renewal_retry_count", 0)) > 0:
+            return
+        _LOGGER.info(
+            "HomGar [%s]: no hub subscription for %s; renewing MQTT to restart it",
+            entry.title,
+            "this session" if last_ok is None else f"{time.monotonic() - last_ok:.0f}s",
+        )
+        await _async_renew_mqtt_subscription(hass, entry)
+        return
+
+    hubs = coordinator.data.get("hubs", []) if coordinator.data else []
+    hids = entry.data.get(CONF_HIDS, [])
+    subscription_hid = _select_mqtt_subscription_hid(hubs, hids)
+    if not hubs or not subscription_hid:
+        return
+    try:
+        await client.subscribe_status(subscription_hid, hubs, hids)
+        _LOGGER.debug("HomGar [%s]: hub subscription refreshed (polling only)", entry.title)
+    except Exception as e:  # noqa: BLE001 — a timer callback must not raise
+        _LOGGER.warning("HomGar [%s]: hub subscription refresh failed: %s", entry.title, e)
 
 
 def _schedule_mqtt_renewal_retry(
@@ -282,6 +338,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         except Exception as e:
             _LOGGER.warning("HomGar [%s]: MQTT connect failed, using polling only: %s", entry.title, e)
             hass.data[DOMAIN][entry.entry_id]["mqtt_client"] = None
+
+    async def _keepalive_tick(_now) -> None:
+        await _async_subscription_keepalive(hass, entry)
+
+    entry.async_on_unload(
+        async_track_time_interval(hass, _keepalive_tick, _SUBSCRIBE_KEEPALIVE_INTERVAL)
+    )
 
     # Set up services
     await async_setup_services(hass)
