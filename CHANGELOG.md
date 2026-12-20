@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.1.3-beta.1] - 2026-12-20
+
+### 🐛 Bug Fixes
+- **Sensors no longer freeze while the RainPoint app is closed.** The cloud only keeps the current values that `multipleDeviceStatus` returns up to date while somebody is subscribed to the hub. The app subscribes when it opens. With no subscriber, values freeze for hours, even though the app's charts keep every reading. Diagnosed by [@scampos1968](https://github.com/scampos1968) on [#19](https://github.com/brettmeyerowitz/homeassistant-homgar/issues/19): one `subscribeStatus` call keeps the values fresh for 16–32 minutes.
+  - The integration already called `subscribeStatus` every ~8.5 minutes, but only as part of the MQTT renewal chain, and three things could stop that chain for good until a reload: a failed subscribe at startup (the integration fell back to stored credentials and scheduled no renewal), a renewal reply with no `expire` field, and any setup where MQTT never started.
+  - A **subscription keepalive** now runs every 5 minutes whatever state MQTT is in. If the last successful subscribe is more than 10 minutes old, it renews the MQTT client (which restarts the renewal chain), or subscribes directly when there is no MQTT client. That keeps the longest gap between subscribes at 15 minutes, inside the 16-minute floor.
+  - While the renewal chain is healthy the keepalive does nothing, so there are no extra cloud calls. It also stays out of the way while a renewal retry is pending, so it cannot start a second chain.
+
 ## [3.1.2] - 2026-10-20
 
 ### ✨ Added

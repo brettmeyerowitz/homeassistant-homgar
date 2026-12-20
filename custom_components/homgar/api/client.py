@@ -174,6 +174,11 @@ class HomGarClient:
         self._refresh_token: str | None = None
         self._token_expires_at: datetime | None = None
         self._mqtt_credentials: dict = {}
+        # time.monotonic() of the last subscribeStatus the cloud accepted. The
+        # cloud only keeps multipleDeviceStatus current while a hub has a live
+        # subscriber, so the subscription keepalive in __init__.py reads this to
+        # decide when to subscribe again (issue #19).
+        self.last_subscribe_status_ok: float | None = None
 
         # Session-scoped write-failure telemetry (exposed via diagnostic sensors
         # and a notification). A control command that fails has a real-world
@@ -775,6 +780,7 @@ class HomGarClient:
             _LOGGER.debug("API response (after reauth): subscribe_status data=%s", data)
         if data.get("code") != 0:
             raise HomGarApiError(f"subscribeStatus failed: {data}")
+        self.last_subscribe_status_ok = time.monotonic()
         return _response_payload(data, {})
 
     async def set_device_state(self, home_id: int, device_name: str, mid: int, product_key: str, state: dict) -> bool:
