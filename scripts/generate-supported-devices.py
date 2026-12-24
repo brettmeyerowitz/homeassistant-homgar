@@ -30,6 +30,8 @@ BEGIN = "<!-- BEGIN SUPPORTED MODELS -->"
 END = "<!-- END SUPPORTED MODELS -->"
 BLE_BEGIN = "<!-- BEGIN BLUETOOTH ONLY -->"
 BLE_END = "<!-- END BLUETOOTH ONLY -->"
+NO_ZONES_BEGIN = "<!-- BEGIN NO ZONES -->"
+NO_ZONES_END = "<!-- END NO ZONES -->"
 
 
 # Sensors that report only over Bluetooth, directly to the phone app. Their
@@ -69,6 +71,21 @@ def ble_only_names() -> list[str]:
     return sorted(names)
 
 
+def controllers_without_zones() -> list[str]:
+    """Irrigation controllers (HIC*) with no valve control in any catalogue row.
+
+    They are recognised, but get no valve entities.
+    """
+    controllers: set[str] = set()
+    controllable: set[str] = set()
+    for m in _catalogue():
+        if m["model"].startswith("HIC"):
+            controllers.add(m["model"])
+            if any(dp.get("identity") in ("CTL_WATER", "CTL_BT_WATER") for dp in m.get("dp") or []):
+                controllable.add(m["model"])
+    return sorted(controllers - controllable)
+
+
 def model_names() -> list[str]:
     """Every name the decoder answers to, including displayModel aliases."""
     excluded = set(ble_only_names())
@@ -95,6 +112,11 @@ def main() -> int:
         b, r = updated.split(BLE_BEGIN, 1)
         _, a = r.split(BLE_END, 1)
         updated = b + BLE_BEGIN + "\n" + ", ".join(excluded) + "\n" + BLE_END + a
+
+    if NO_ZONES_BEGIN in updated and NO_ZONES_END in updated:
+        b, r = updated.split(NO_ZONES_BEGIN, 1)
+        _, a = r.split(NO_ZONES_END, 1)
+        updated = b + NO_ZONES_BEGIN + "\n" + ", ".join(controllers_without_zones()) + "\n" + NO_ZONES_END + a
 
     updated, n = re.subn(
         r"\*\*\d+ models?\*\* are currently supported",

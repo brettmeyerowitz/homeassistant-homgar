@@ -104,6 +104,17 @@ if BEGIN in readme and END in readme:
               not (listed & ble_expected),
               f"in both: {sorted(listed & ble_expected)}")
 
+    # Controllers that are recognised but get no valves are called out by name.
+    begin, end = _gen.NO_ZONES_BEGIN, _gen.NO_ZONES_END
+    present = begin in readme and end in readme
+    check("the no-zones block is present", present, "run scripts/generate-supported-devices.py")
+    if present:
+        zone_block = readme.split(begin, 1)[1].split(end, 1)[0]
+        zone_listed = {x.strip() for x in re.split(r"[,\n]", zone_block) if x.strip()}
+        check("the no-zones list matches the catalogue",
+              zone_listed == set(_gen.controllers_without_zones()),
+              f"README {sorted(zone_listed)}, catalogue {_gen.controllers_without_zones()}")
+
     m = re.search(r"\*\*(\d+) models?\*\* are currently supported", readme)
     check("the stated count is present and correct",
           m is not None and int(m.group(1)) == len(expected),
