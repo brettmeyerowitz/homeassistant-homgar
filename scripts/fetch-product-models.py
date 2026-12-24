@@ -14,8 +14,9 @@ Why the bare endpoint and appCode 1:
     ``/productModel/json`` is what the app itself calls, but its dp entries drop
     dpLen/dpDataType/dpDef and nest a richer ``specs`` object instead, so it is
     NOT a drop-in — ``_build_dp_index`` cannot read it.
-  * appCode selects the catalogue: 1 = HomGar, 2 = RainPoint. HomGar is a strict
-    superset, so 1 is the right one to ship.
+  * appCode selects the catalogue: 1 = HomGar, 2 = RainPoint. HomGar is the
+    larger one, so 1 is the right one to ship. It is no longer a strict
+    superset: BZ502WB is listed only under RainPoint (December 2026).
 
 Neither the endpoint nor the catalogue needs authentication.
 """

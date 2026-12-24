@@ -14,11 +14,13 @@ The reporter's own payload is the fixture: it decodes to port_number 1 with the
 empty entry and to six ports with the right one, so this asserts behaviour
 against real hardware rather than a constructed example.
 """
+import json
 import sys
 
 sys.path.insert(0, "/config")
 
 from custom_components.homgar.decoder import (  # noqa: E402
+    _MODELS_FILE,
     decode_payload,
     get_model_info,
     get_valve_ports,
@@ -82,6 +84,15 @@ check(
     all(f"port_{p}" in decoded for p in range(1, 7)),
     f"got {sorted(k for k in decoded if k.startswith('port_'))}",
 )
+
+print("\n🧪 a display name never displaces the model that owns the name")
+
+# The vendor ships BZ501FRF_V2 with displayModel BZ501FRF, listed before the
+# real BZ501FRF.
+_rows = json.loads(_MODELS_FILE.read_text())["data"]["models"]
+_exact = {m["model"] for m in _rows}
+_wrong = [n for n in sorted(_exact) if get_model_info(n)["model"] != n]
+check("every model name resolves to its own row", not _wrong, f"wrong: {_wrong}")
 
 print("\n🧪 issue #124 — the zone field holds a zone number, not a bitmask")
 

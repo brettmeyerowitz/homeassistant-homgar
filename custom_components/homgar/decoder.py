@@ -42,9 +42,12 @@ def _build_model_registry() -> dict[str, dict]:
         current = result.get(key)
         if current is None or _describes_device_better(m, current):
             result[key] = m
+    # Display names come second so one can never take the name of a real model:
+    # BZ501FRF_V2 is displayed as BZ501FRF and is listed before it.
+    for m in data["data"]["models"]:
         dm = m.get("displayModel", "")
-        if dm and dm != key and dm not in result:
-            result[dm] = m
+        if dm and dm not in result:
+            result[dm] = result[m["model"]]
     _LOGGER.debug("Loaded %d models from product_models.json", len(result))
     return result
 
