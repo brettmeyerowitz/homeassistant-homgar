@@ -1,0 +1,26 @@
+{
+  "model": "HIC1208W",
+  "samples": [
+    {
+      "id": "issue-124-zone-1-running",
+      "source_issue": 124,
+      "source_type": "live_capture",
+      "format": "tlv",
+      "payload": "10#E5010010FBFFFF0000D821AF84030000B70EA12E1B8800E90100ED0000F10000",
+      "expected": {
+        "port_number": 8,
+        "port_1.is_watering": true,
+        "port_1.valve_state": "irrigation",
+        "port_1.current_session_duration": 900,
+        "port_2.current_session_duration": 0,
+        "port_2.is_watering": false,
+        "port_3.is_watering": false,
+        "port_4.is_watering": false,
+        "port_5.is_watering": false,
+        "port_6.is_watering": false,
+        "port_7.is_watering": false,
+        "port_8.is_watering": false
+      }
+    }
+  ]
+}
