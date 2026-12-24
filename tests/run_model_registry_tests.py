@@ -107,5 +107,17 @@ for model, frame in ZONE_FRAMES.items():
             f"running={running} timed={timed}",
         )
 
+# The vendor catalogue defines the closing zone next to the open one: the high
+# half of the same byte in code 37, the following byte in code 33. Synthetic.
+for model, frame in {
+    "HIC801W": "10#108800AF84030000B70EA12E1BD821F723040000F9FF00",
+    "HIC819W-4": "10#108800AF84030000B70EA12E1BD821F723040000F9FF00",
+    "HIC1208W": "10#E50302FBFFFF0000D821AF84030000B70EA12E1B8800E90400ED0000F10000",
+}.items():
+    got = decode_payload(model, frame)
+    running = [p for p in get_valve_ports(model) if got[f"port_{p}"]["is_watering"]]
+    check(f"{model} opening zone 3 while closing zone 2 reads as zone 3",
+          running == [3], f"running={running}")
+
 print(f"\n{PASS} passed, {FAIL} failed")
 sys.exit(1 if FAIL else 0)

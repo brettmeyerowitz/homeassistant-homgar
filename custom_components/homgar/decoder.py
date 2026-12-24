@@ -1156,8 +1156,16 @@ def _decode_port(entries: list[dict], dp_index: dict[int, dict],
     return result
 
 
-def _find_active_zone_entry(entries: list[dict], model_dict: dict) -> dict | None:
-    """Return the entry holding the running zone of a multi-zone hub.
+# Fields that can hold the running zone, with the bits the vendor catalogue
+# assigns to it (OPEN_ZONE). The bits above are the zone being closed.
+_OPEN_ZONE_MASKS = (("STA_WATER_ZONES", 0x0F), ("STA_WATER_ZONES1", 0xFF))
+
+
+def _dec_open_zone(entries: list[dict], model_dict: dict) -> int | None:
+    """Return the running zone number of a multi-zone hub, 0 when none is.
+
+    None means the payload carries no zone field. The value is a zone number,
+    not a bitmask: these controllers run one zone at a time.
 
     HIC801W reports it in STA_WATER_ZONES. HIC1208W sends STA_WATER_ZONES1
     instead, although its catalogue row lists both (issue #124). Only fields the
@@ -1165,13 +1173,13 @@ def _find_active_zone_entry(entries: list[dict], model_dict: dict) -> dict | Non
     temperature on other devices.
     """
     dp_codes = {dp.get("identity"): dp.get("dpCode") for dp in model_dict.get("dp", [])}
-    for identity in ("STA_WATER_ZONES", "STA_WATER_ZONES1"):
+    for identity, mask in _OPEN_ZONE_MASKS:
         dp_code = dp_codes.get(identity)
         if dp_code is None:
             continue
         for e in entries:
-            if e["type_code"] == dp_code:
-                return e
+            if e["type_code"] == dp_code and len(e["type_value"]) > 1:
+                return e["type_value"][1] & mask  # [0] is the header byte
     return None
 
 
@@ -1248,12 +1256,8 @@ def decode_payload(model: str, status_param: str,
             # These devices have z8=False so the per-port branch above is skipped;
             # handle them here regardless of z8.
             if port_number > 1:
-                zone_entry = _find_active_zone_entry(entries, model_dict)
-                if zone_entry is not None:
-                    # type_value[0] is the header byte. The next byte is the
-                    # number of the running zone, 0 when none is: zones run one
-                    # at a time, so this is not a bitmask.
-                    active_zone = zone_entry["type_value"][1] if len(zone_entry["type_value"]) > 1 else 0
+                active_zone = _dec_open_zone(entries, model_dict)
+                if active_zone is not None:
                     duration = _dec_duration(entries, dp_index)
                     for p in range(1, port_number + 1):
                         active = p == active_zone
