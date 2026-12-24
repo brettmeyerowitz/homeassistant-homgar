@@ -1,0 +1,44 @@
+name: Catalogue Watch
+
+# Compares HomGar's live device catalogue with the one we ship and keeps one
+# issue up to date when they differ. It never changes the repo.
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Open or update the issue (otherwise only show the report)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: catalogue-watch
+
+jobs:
+  check:
+    if: github.repository == 'brettmeyerowitz/homeassistant-homgar'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Compare the catalogues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
+        run: |
+          if [ "$PUBLISH" = "true" ]; then
+            python3 scripts/check-product-models.py --publish
+          else
+            python3 scripts/check-product-models.py
+          fi

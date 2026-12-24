@@ -300,6 +300,16 @@ else
     exit 1
 fi
 
+# ── Test: daily catalogue check ───────────────────────────────────────────
+# Runs on the host: it uses scripts/ and needs neither HA nor the network.
+echo "🧪 Running catalogue check tests..."
+if python3 tests/run_catalogue_check_tests.py; then
+    echo "✅ Catalogue check tests passed"
+else
+    echo "❌ ERROR: Catalogue check tests failed"
+    exit 1
+fi
+
 # ── Test: model registry duplicate resolution ─────────────────────────────
 echo "🧪 Running model registry regression tests..."
 docker cp tests/run_model_registry_tests.py ha-test:/tmp/tests/run_model_registry_tests.py > /dev/null

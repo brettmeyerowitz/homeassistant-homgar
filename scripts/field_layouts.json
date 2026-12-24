@@ -1,0 +1,2940 @@
+{
+ "rainpoint_only": [
+  "BZ502WB"
+ ],
+ "fields": {
+  "CTL_BT_WATER": [
+   {
+    "layout": {
+     "length": 2,
+     "unit": 1
+    },
+    "models": [
+     "HTV102B",
+     "HTV107B",
+     "HTV124LT",
+     "HTV210B",
+     "HTV224B"
+    ]
+   }
+  ],
+  "CTL_CMD": [
+   {
+    "layout": {
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "BZ501FRF",
+     "BZ501FRF_V2",
+     "BZ601FRF",
+     "HCS048B",
+     "HCS596WB",
+     "HCS596WB-V4",
+     "HCS701B",
+     "HCS702B",
+     "HCS702B-V1",
+     "HTP149W",
+     "HTP159W",
+     "HTV102B",
+     "HTV107B",
+     "HTV124B",
+     "HTV124LT",
+     "HTV157B",
+     "HTV210B",
+     "HTV224B",
+     "HWS094WB-V2",
+     "HWS616WB-V1",
+     "HWS616WB-V2"
+    ]
+   },
+   {
+    "layout": {
+     "length": 1
+    },
+    "models": [
+     "HIC406B"
+    ]
+   }
+  ],
+  "CTL_SET_DELAY": [
+   {
+    "layout": {
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HIC1200W",
+     "HIC1204W",
+     "HIC1208W",
+     "HIC801W",
+     "HIC819W-4",
+     "HIC819W-6",
+     "HTP115FRF",
+     "HTP137FRF",
+     "HTP142FRF",
+     "HTP149FRF",
+     "HTP149W",
+     "HTP159W",
+     "HTP160FRF",
+     "HTP626FRF",
+     "HTV0535FRF",
+     "HTV0537FRF",
+     "HTV0540FRF",
+     "HTV0542FRF",
+     "HTV102B",
+     "HTV103FRF",
+     "HTV107B",
+     "HTV107FRF",
+     "HTV113FRF",
+     "HTV124B",
+     "HTV124FRF",
+     "HTV124LT",
+     "HTV143WRFE",
+     "HTV143WRFE-V7",
+     "HTV145FRF",
+     "HTV157B",
+     "HTV203FRF",
+     "HTV210B",
+     "HTV214FRF",
+     "HTV224B",
+     "HTV224FRF",
+     "HTV245FRF",
+     "HTV269FRF",
+     "HTV311FRF",
+     "HTV345FRF",
+     "HTV405FRF",
+     "HTV445FRF"
+    ]
+   },
+   {
+    "layout": {},
+    "models": [
+     "HTV213FRF"
+    ]
+   }
+  ],
+  "CTL_SOCK": [
+   {
+    "layout": {
+     "length": 2,
+     "unit": 1
+    },
+    "models": [
+     "HCS003FRF",
+     "HWG004WRF"
+    ]
+   }
+  ],
+  "CTL_WATER": [
+   {
+    "layout": {
+     "length": 2,
+     "unit": 1
+    },
+    "models": [
+     "HIC1200W",
+     "HIC1204W",
+     "HIC1208W",
+     "HIC406B",
+     "HIC801W",
+     "HIC819W-4",
+     "HIC819W-6",
+     "HTP115FRF",
+     "HTP137FRF",
+     "HTP142FRF",
+     "HTP149FRF",
+     "HTP149W",
+     "HTP159W",
+     "HTP160FRF",
+     "HTP626FRF",
+     "HTV0535FRF",
+     "HTV0537FRF",
+     "HTV0540FRF",
+     "HTV0542FRF",
+     "HTV103FRF",
+     "HTV107FRF",
+     "HTV113FRF",
+     "HTV113FRF-V4",
+     "HTV124B",
+     "HTV124FRF",
+     "HTV143WRFE",
+     "HTV143WRFE-V7",
+     "HTV145FRF",
+     "HTV157B",
+     "HTV203FRF",
+     "HTV213FRF",
+     "HTV214FRF",
+     "HTV224FRF",
+     "HTV245FRF",
+     "HTV269FRF",
+     "HTV311FRF",
+     "HTV345FRF",
+     "HTV405FRF",
+     "HTV445FRF"
+    ]
+   }
+  ],
+  "STA_7DAY_RAIN": [
+   {
+    "layout": {
+     "decimal": 1,
+     "length": 2,
+     "unit": 11
+    },
+    "models": [
+     "HCS012ARF"
+    ]
+   }
+  ],
+  "STA_ALARM": [
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 1,
+       "name": "STA_ALARM_1",
+       "values": [
+        [
+         1,
+         "@state_yes"
+        ],
+        [
+         0,
+         "@state_no"
+        ]
+       ]
+      },
+      {
+       "mask": 2,
+       "name": "STA_ALARM_2",
+       "values": [
+        [
+         1,
+         "@state_yes"
+        ],
+        [
+         0,
+         "@state_no"
+        ]
+       ]
+      }
+     ],
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HTP149FRF",
+     "HTP149W",
+     "HTP159W",
+     "HTV102B",
+     "HTV124B",
+     "HTV124LT",
+     "HTV143WRFE",
+     "HTV143WRFE-V7",
+     "HTV157B"
+    ]
+   },
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 1,
+       "name": "STA_ALARM_1",
+       "values": [
+        [
+         1,
+         "@state_yes"
+        ],
+        [
+         0,
+         "@state_no"
+        ]
+       ]
+      }
+     ],
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HCS016ARF",
+     "HTV103FRF",
+     "HTV107FRF",
+     "HTV113FRF",
+     "HTV124FRF",
+     "HTV145FRF",
+     "HTV203FRF",
+     "HTV213FRF",
+     "HTV214FRF",
+     "HTV224FRF",
+     "HTV245FRF",
+     "HTV269FRF",
+     "HTV345FRF",
+     "HTV445FRF"
+    ]
+   },
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 2,
+       "name": "STA_ALARM_2",
+       "values": [
+        [
+         1,
+         "@state_yes"
+        ],
+        [
+         0,
+         "@state_no"
+        ]
+       ]
+      }
+     ],
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HTP115FRF",
+     "HTP137FRF",
+     "HTP142FRF",
+     "HTP160FRF",
+     "HTP626FRF"
+    ]
+   },
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 4,
+       "name": "STA_ALARM_3",
+       "values": [
+        [
+         1,
+         "@scene_freeze_triggered"
+        ],
+        [
+         0,
+         "@scene_freeze_no"
+        ]
+       ]
+      }
+     ],
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HCS044FRF"
+    ]
+   },
+   {
+    "layout": {
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HTV0535FRF",
+     "HTV0537FRF",
+     "HTV0540FRF",
+     "HTV0542FRF",
+     "HTV107B",
+     "HTV113FRF-V4",
+     "HTV210B",
+     "HTV224B",
+     "HTV311FRF",
+     "HTV405FRF"
+    ]
+   }
+  ],
+  "STA_ALARM_EX": [
+   {
+    "layout": {
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "BZ501FRF",
+     "BZ501FRF_V2",
+     "BZ601FRF",
+     "HTV269FRF"
+    ]
+   }
+  ],
+  "STA_ATMOS": [
+   {
+    "layout": {
+     "length": 2,
+     "unit": 1
+    },
+    "models": [
+     "HWS094WB-V2"
+    ]
+   },
+   {
+    "layout": {
+     "length": 2
+    },
+    "models": [
+     "HWS578WRF-V8"
+    ]
+   }
+  ],
+  "STA_BAT": [
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 255,
+       "name": "STA_BAT",
+       "values": [
+        [
+         1,
+         "@device_bat_normal"
+        ],
+        [
+         2,
+         "@device_bat_low"
+        ],
+        [
+         3,
+         "@device_bat_lack"
+        ]
+       ]
+      }
+     ],
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HCS005FRF",
+     "HCS008FRF",
+     "HCS021FRF",
+     "HCS024FRF",
+     "HCS026FRF",
+     "HCS030FRF",
+     "HCS044FRF",
+     "HCS048B",
+     "HCS596WB",
+     "HCS596WB-V4",
+     "HCS701B",
+     "HCS702B",
+     "HCS702B-V1",
+     "HTP115FRF",
+     "HTP137FRF",
+     "HTP142FRF",
+     "HTP149FRF",
+     "HTP149W",
+     "HTP159W",
+     "HTP160FRF",
+     "HTP626FRF",
+     "HTV0535FRF",
+     "HTV0537FRF",
+     "HTV0540FRF",
+     "HTV0542FRF",
+     "HTV102B",
+     "HTV103FRF",
+     "HTV107B",
+     "HTV107FRF",
+     "HTV113FRF",
+     "HTV113FRF-V4",
+     "HTV124B",
+     "HTV124FRF",
+     "HTV124LT",
+     "HTV143WRFE",
+     "HTV143WRFE-V7",
+     "HTV145FRF",
+     "HTV157B",
+     "HTV203FRF",
+     "HTV210B",
+     "HTV213FRF",
+     "HTV214FRF",
+     "HTV224B",
+     "HTV224FRF",
+     "HTV245FRF",
+     "HTV311FRF",
+     "HTV345FRF",
+     "HTV405FRF",
+     "HTV445FRF",
+     "HWS094WB-V2",
+     "HWS616WB-V1",
+     "HWS616WB-V2",
+     "HWS616WRF"
+    ]
+   },
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 255,
+       "name": "STA_BAT",
+       "values": [
+        [
+         1,
+         "@device_bat_normal"
+        ],
+        [
+         3,
+         "@device_bat_low"
+        ]
+       ]
+      }
+     ],
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HCS012ARF",
+     "HCS014ARF",
+     "HCS015ARF",
+     "HCS015ARF+",
+     "HCS016ARF",
+     "HCS0528ARF",
+     "HCS0530THO",
+     "HCS0600ARF",
+     "HCS666FRF-X",
+     "HCS706ARF",
+     "HCS802ARF",
+     "HCS888ARF-V1"
+    ]
+   },
+   {
+    "layout": {
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "BZ501FRF",
+     "BZ601FRF",
+     "HIC406B",
+     "HTV269FRF"
+    ]
+   },
+   {
+    "layout": {
+     "length": 3,
+     "unit": 1
+    },
+    "models": [
+     "BZ501FRF_V2"
+    ]
+   }
+  ],
+  "STA_CHG": [
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 15,
+       "name": "STA_CHG",
+       "values": [
+        [
+         1,
+         "@state_yes"
+        ],
+        [
+         0,
+         "@state_no"
+        ]
+       ]
+      }
+     ],
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "BZ501FRF_V2",
+     "HTP115FRF",
+     "HTP137FRF",
+     "HTP159W",
+     "HTP160FRF",
+     "HTP626FRF",
+     "HTV269FRF",
+     "HWS094WB-V2"
+    ]
+   },
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 15,
+       "name": "STA_CHG",
+       "values": [
+        [
+         1,
+         "充电中"
+        ],
+        [
+         0,
+         "未充电"
+        ],
+        [
+         2,
+         "太阳能充电中"
+        ],
+        [
+         3,
+         "已充满"
+        ]
+       ]
+      }
+     ],
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "BZ501FRF",
+     "BZ601FRF"
+    ]
+   },
+   {
+    "layout": {
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HTV143WRFE",
+     "HTV143WRFE-V7"
+    ]
+   }
+  ],
+  "STA_CO2": [
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 65535,
+       "name": "current_value"
+      }
+     ],
+     "length": 4,
+     "unit": 1
+    },
+    "models": [
+     "HCS0530THO"
+    ]
+   }
+  ],
+  "STA_CUR_FLOW": [
+   {
+    "layout": {
+     "decimal": 1,
+     "length": 4,
+     "unit": 16
+    },
+    "models": [
+     "HCS008FRF",
+     "HCS030FRF",
+     "HCS048B"
+    ]
+   }
+  ],
+  "STA_DAY_RAIN": [
+   {
+    "layout": {
+     "decimal": 1,
+     "length": 2,
+     "unit": 11
+    },
+    "models": [
+     "BZ501FRF",
+     "BZ601FRF",
+     "HCS012ARF"
+    ]
+   },
+   {
+    "layout": {
+     "decimal": 1,
+     "length": 4,
+     "unit": 11
+    },
+    "models": [
+     "BZ501FRF_V2"
+    ]
+   }
+  ],
+  "STA_DURATION": [
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 15,
+       "name": "work_mode",
+       "values": [
+        [
+         0,
+         "@device_mode_standby"
+        ],
+        [
+         1,
+         "@device_mode_mosq_kill"
+        ],
+        [
+         2,
+         "@device_mode_auto"
+        ],
+        [
+         3,
+         "@device_mode_lighting"
+        ]
+       ]
+      }
+     ],
+     "length": 2,
+     "unit": 1
+    },
+    "models": [
+     "BZ501FRF_V2"
+    ]
+   },
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 15,
+       "name": "work_mode",
+       "values": [
+        [
+         0,
+         "@device_mode_standby"
+        ],
+        [
+         1,
+         "@device_mode_mosq_kill"
+        ],
+        [
+         2,
+         "@device_mode_auto"
+        ],
+        [
+         3,
+         "@device_mode_lighting"
+        ]
+       ]
+      }
+     ],
+     "length": 2
+    },
+    "models": [
+     "BZ501FRF",
+     "BZ601FRF"
+    ]
+   },
+   {
+    "layout": {
+     "length": 4,
+     "unit": 1
+    },
+    "models": [
+     "HCS008FRF",
+     "HCS030FRF",
+     "HCS048B",
+     "HIC1200W",
+     "HIC1204W",
+     "HIC1208W",
+     "HIC406B",
+     "HIC801W",
+     "HIC819W-4",
+     "HIC819W-6",
+     "HTP115FRF",
+     "HTP137FRF",
+     "HTP142FRF",
+     "HTP149FRF",
+     "HTP149W",
+     "HTP159W",
+     "HTP160FRF",
+     "HTP626FRF",
+     "HTV0535FRF",
+     "HTV0537FRF",
+     "HTV0540FRF",
+     "HTV0542FRF",
+     "HTV102B",
+     "HTV103FRF",
+     "HTV107B",
+     "HTV107FRF",
+     "HTV113FRF",
+     "HTV113FRF-V4",
+     "HTV124B",
+     "HTV124FRF",
+     "HTV124LT",
+     "HTV143WRFE",
+     "HTV143WRFE-V7",
+     "HTV145FRF",
+     "HTV157B",
+     "HTV203FRF",
+     "HTV210B",
+     "HTV213FRF",
+     "HTV214FRF",
+     "HTV224B",
+     "HTV224FRF",
+     "HTV245FRF",
+     "HTV269FRF",
+     "HTV311FRF",
+     "HTV345FRF",
+     "HTV405FRF",
+     "HTV445FRF"
+    ]
+   }
+  ],
+  "STA_ENERGY": [
+   {
+    "layout": {
+     "length": 4,
+     "unit": 1
+    },
+    "models": [
+     "BZ501FRF",
+     "BZ501FRF_V2",
+     "BZ601FRF"
+    ]
+   }
+  ],
+  "STA_EVTIME": [
+   {
+    "layout": {
+     "length": 4,
+     "unit": 19
+    },
+    "models": [
+     "BZ501FRF",
+     "BZ501FRF_V2",
+     "BZ601FRF",
+     "HCS003FRF",
+     "HCS008FRF",
+     "HCS016ARF",
+     "HCS030FRF",
+     "HCS044FRF",
+     "HIC1200W",
+     "HIC1204W",
+     "HIC1208W",
+     "HIC406B",
+     "HIC801W",
+     "HIC819W-4",
+     "HIC819W-6",
+     "HTP115FRF",
+     "HTP137FRF",
+     "HTP142FRF",
+     "HTP149FRF",
+     "HTP149W",
+     "HTP159W",
+     "HTP160FRF",
+     "HTP626FRF",
+     "HTV0535FRF",
+     "HTV0537FRF",
+     "HTV0540FRF",
+     "HTV0542FRF",
+     "HTV102B",
+     "HTV103FRF",
+     "HTV107B",
+     "HTV107FRF",
+     "HTV113FRF",
+     "HTV113FRF-V4",
+     "HTV124B",
+     "HTV124FRF",
+     "HTV124LT",
+     "HTV143WRFE",
+     "HTV143WRFE-V7",
+     "HTV145FRF",
+     "HTV157B",
+     "HTV203FRF",
+     "HTV210B",
+     "HTV213FRF",
+     "HTV214FRF",
+     "HTV224B",
+     "HTV224FRF",
+     "HTV245FRF",
+     "HTV269FRF",
+     "HTV311FRF",
+     "HTV345FRF",
+     "HTV405FRF",
+     "HTV445FRF",
+     "HWG004WRF",
+     "HWS578WRF",
+     "HWS578WRF-V8",
+     "HWS616WRF"
+    ]
+   }
+  ],
+  "STA_EVTIME2": [
+   {
+    "layout": {
+     "length": 4,
+     "unit": 19
+    },
+    "models": [
+     "HTP159W",
+     "HTV102B",
+     "HTV107B",
+     "HTV113FRF",
+     "HTV124B",
+     "HTV124LT",
+     "HTV145FRF",
+     "HTV157B",
+     "HTV210B",
+     "HTV213FRF",
+     "HTV224B",
+     "HTV245FRF",
+     "HTV269FRF",
+     "HTV311FRF",
+     "HTV345FRF",
+     "HTV405FRF",
+     "HTV445FRF"
+    ]
+   }
+  ],
+  "STA_FORCAST": [
+   {
+    "layout": {
+     "length": 1
+    },
+    "models": [
+     "HWS094WB-V2",
+     "HWS578WRF-V8"
+    ]
+   }
+  ],
+  "STA_HOUR_RAIN": [
+   {
+    "layout": {
+     "decimal": 1,
+     "length": 2,
+     "unit": 11
+    },
+    "models": [
+     "HCS012ARF"
+    ]
+   }
+  ],
+  "STA_ILLUMINANCE": [
+   {
+    "layout": {
+     "decimal": 1,
+     "length": 4,
+     "unit": 5
+    },
+    "models": [
+     "HCS021FRF"
+    ]
+   }
+  ],
+  "STA_LASTUSAGE": [
+   {
+    "layout": {
+     "decimal": 1,
+     "length": 4,
+     "unit": 16
+    },
+    "models": [
+     "HCS008FRF",
+     "HCS030FRF",
+     "HCS048B"
+    ]
+   },
+   {
+    "layout": {
+     "length": 4,
+     "unit": 16
+    },
+    "models": [
+     "HTV269FRF"
+    ]
+   },
+   {
+    "layout": {
+     "length": 4,
+     "unit": 1
+    },
+    "models": [
+     "HTP137FRF",
+     "HTP142FRF",
+     "HTV102B",
+     "HTV103FRF",
+     "HTV107B",
+     "HTV107FRF",
+     "HTV113FRF",
+     "HTV124B",
+     "HTV124FRF",
+     "HTV124LT",
+     "HTV143WRFE",
+     "HTV143WRFE-V7",
+     "HTV145FRF",
+     "HTV157B",
+     "HTV203FRF",
+     "HTV210B",
+     "HTV213FRF",
+     "HTV214FRF",
+     "HTV224B",
+     "HTV224FRF",
+     "HTV245FRF",
+     "HTV311FRF",
+     "HTV345FRF",
+     "HTV445FRF"
+    ]
+   }
+  ],
+  "STA_LAST_DURATION": [
+   {
+    "layout": {
+     "length": 4,
+     "unit": 1
+    },
+    "models": [
+     "HCS008FRF",
+     "HCS030FRF",
+     "HCS048B"
+    ]
+   }
+  ],
+  "STA_LIGHT_LEVEL": [
+   {
+    "layout": {
+     "length": 3,
+     "unit": 1
+    },
+    "models": [
+     "BZ501FRF",
+     "BZ501FRF_V2",
+     "BZ601FRF"
+    ]
+   }
+  ],
+  "STA_OTHER": [
+   {
+    "layout": {
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HTP159W",
+     "HTV143WRFE",
+     "HTV143WRFE-V7"
+    ]
+   }
+  ],
+  "STA_OTHER_TOTAL": [
+   {
+    "layout": {
+     "decimal": 1,
+     "length": 4,
+     "unit": 16
+    },
+    "models": [
+     "HCS048B"
+    ]
+   },
+   {
+    "layout": {
+     "length": 4,
+     "unit": 1
+    },
+    "models": [
+     "BZ501FRF",
+     "BZ501FRF_V2",
+     "BZ601FRF",
+     "HCS008FRF",
+     "HCS030FRF",
+     "HTV269FRF"
+    ]
+   },
+   {
+    "layout": {
+     "length": 4
+    },
+    "models": [
+     "HTV145FRF",
+     "HTV245FRF",
+     "HTV345FRF",
+     "HTV445FRF"
+    ]
+   }
+  ],
+  "STA_OTHER_TOTAL2": [
+   {
+    "layout": {
+     "decimal": 1,
+     "length": 4,
+     "unit": 16
+    },
+    "models": [
+     "HCS048B"
+    ]
+   }
+  ],
+  "STA_POWER": [
+   {
+    "layout": {
+     "length": 2,
+     "unit": 1
+    },
+    "models": [
+     "BZ501FRF",
+     "BZ501FRF_V2",
+     "BZ601FRF"
+    ]
+   },
+   {
+    "layout": {
+     "length": 4,
+     "unit": 1
+    },
+    "models": [
+     "HTV143WRFE",
+     "HTV143WRFE-V7"
+    ]
+   }
+  ],
+  "STA_PV_V": [
+   {
+    "layout": {
+     "length": 4
+    },
+    "models": [
+     "HTV143WRFE-V7"
+    ]
+   }
+  ],
+  "STA_RAIN": [
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 1,
+       "name": "STA_RAIN",
+       "values": [
+        [
+         0,
+         "@scene_rain_no"
+        ],
+        [
+         1,
+         "@scene_rain_yes"
+        ]
+       ]
+      }
+     ],
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HCS044FRF",
+     "HIC1200W",
+     "HIC1204W",
+     "HIC1208W",
+     "HIC801W",
+     "HIC819W-4",
+     "HIC819W-6"
+    ]
+   },
+   {
+    "layout": {
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HIC406B"
+    ]
+   }
+  ],
+  "STA_REPTIME": [
+   {
+    "layout": {
+     "length": 4,
+     "unit": 19
+    },
+    "models": [
+     "BZ501FRF",
+     "BZ501FRF_V2",
+     "BZ601FRF",
+     "HCS003FRF",
+     "HCS005FRF",
+     "HCS008FRF",
+     "HCS012ARF",
+     "HCS014ARF",
+     "HCS015ARF",
+     "HCS015ARF+",
+     "HCS021FRF",
+     "HCS024FRF",
+     "HCS026FRF",
+     "HCS030FRF",
+     "HCS044FRF",
+     "HCS048B",
+     "HCS0528ARF",
+     "HCS0530THO",
+     "HCS0600ARF",
+     "HCS666FRF-X",
+     "HCS701B",
+     "HCS702B",
+     "HCS702B-V1",
+     "HCS706ARF",
+     "HCS802ARF",
+     "HCS888ARF-V1",
+     "HIC1200W",
+     "HIC1204W",
+     "HIC1208W",
+     "HIC406B",
+     "HIC801W",
+     "HIC819W-4",
+     "HIC819W-6",
+     "HTP115FRF",
+     "HTP137FRF",
+     "HTP142FRF",
+     "HTP149FRF",
+     "HTP160FRF",
+     "HTP626FRF",
+     "HTV0535FRF",
+     "HTV0537FRF",
+     "HTV0540FRF",
+     "HTV0542FRF",
+     "HTV102B",
+     "HTV103FRF",
+     "HTV107B",
+     "HTV107FRF",
+     "HTV113FRF",
+     "HTV113FRF-V4",
+     "HTV124B",
+     "HTV124FRF",
+     "HTV145FRF",
+     "HTV157B",
+     "HTV203FRF",
+     "HTV210B",
+     "HTV213FRF",
+     "HTV214FRF",
+     "HTV224B",
+     "HTV224FRF",
+     "HTV245FRF",
+     "HTV269FRF",
+     "HTV311FRF",
+     "HTV345FRF",
+     "HTV405FRF",
+     "HTV445FRF"
+    ]
+   }
+  ],
+  "STA_RH": [
+   {
+    "layout": {
+     "decimal": 0,
+     "length": 1,
+     "unit": 2
+    },
+    "models": [
+     "HCS005FRF",
+     "HCS014ARF",
+     "HCS015ARF",
+     "HCS015ARF+",
+     "HCS021FRF",
+     "HCS024FRF",
+     "HCS026FRF",
+     "HCS0530THO",
+     "HCS0600ARF",
+     "HCS596WB",
+     "HCS596WB-V4",
+     "HCS666FRF-X",
+     "HCS701B",
+     "HCS702B",
+     "HCS702B-V1",
+     "HCS802ARF",
+     "HCS888ARF-V1",
+     "HWS094WB-V2",
+     "HWS578WRF",
+     "HWS578WRF-V8",
+     "HWS616WB-V1",
+     "HWS616WB-V2",
+     "HWS616WRF"
+    ]
+   },
+   {
+    "layout": {
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HIC1200W",
+     "HIC1204W",
+     "HIC1208W",
+     "HIC406B",
+     "HIC801W",
+     "HIC819W-4",
+     "HIC819W-6"
+    ]
+   },
+   {
+    "layout": {
+     "length": 1,
+     "unit": 2
+    },
+    "models": [
+     "HWS094WB-V2"
+    ]
+   }
+  ],
+  "STA_RSRP": [
+   {
+    "layout": {
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "BZ501FRF",
+     "BZ501FRF_V2",
+     "BZ601FRF",
+     "HCS048B",
+     "HCS596WB",
+     "HCS596WB-V4",
+     "HCS701B",
+     "HCS702B",
+     "HCS702B-V1",
+     "HTP115FRF",
+     "HTP149FRF",
+     "HTP160FRF",
+     "HTP626FRF",
+     "HTV0540FRF",
+     "HTV0542FRF",
+     "HTV113FRF",
+     "HTV145FRF",
+     "HTV213FRF",
+     "HTV214FRF",
+     "HTV245FRF",
+     "HTV269FRF",
+     "HTV311FRF",
+     "HTV345FRF",
+     "HTV405FRF",
+     "HTV445FRF",
+     "HWS094WB-V2",
+     "HWS578WRF",
+     "HWS578WRF-V8",
+     "HWS616WB-V1",
+     "HWS616WB-V2",
+     "HWS616WRF"
+    ]
+   }
+  ],
+  "STA_RSSI": [
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 255,
+       "name": "rssi"
+      },
+      {
+       "mask": 65280,
+       "name": "phy"
+      }
+     ],
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HWG004WRF"
+    ]
+   },
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 255,
+       "name": "rssi"
+      },
+      {
+       "mask": 65280,
+       "name": "phy"
+      }
+     ],
+     "length": 2,
+     "unit": 1
+    },
+    "models": [
+     "BZ501FRF",
+     "BZ501FRF_V2",
+     "BZ601FRF",
+     "HIC406B",
+     "HTV102B",
+     "HTV107B",
+     "HTV124B",
+     "HTV157B",
+     "HTV210B"
+    ]
+   },
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 255,
+       "name": "rssi"
+      }
+     ],
+     "decimal": 0,
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HCS044FRF"
+    ]
+   },
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 255,
+       "name": "rssi"
+      }
+     ],
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HCS003FRF",
+     "HCS005FRF",
+     "HCS008FRF",
+     "HCS012ARF",
+     "HCS048B",
+     "HCS596WB",
+     "HCS596WB-V4",
+     "HCS701B",
+     "HCS702B",
+     "HCS702B-V1",
+     "HIC1200W",
+     "HTP115FRF",
+     "HTP137FRF",
+     "HTP142FRF",
+     "HTP160FRF",
+     "HTP626FRF",
+     "HTV0535FRF",
+     "HTV0537FRF",
+     "HTV0540FRF",
+     "HTV0542FRF",
+     "HTV103FRF",
+     "HTV107FRF",
+     "HTV113FRF",
+     "HTV113FRF-V4",
+     "HTV124FRF",
+     "HTV124LT",
+     "HTV143WRFE",
+     "HTV143WRFE-V7",
+     "HTV145FRF",
+     "HTV203FRF",
+     "HTV214FRF",
+     "HTV224FRF",
+     "HTV245FRF",
+     "HTV269FRF",
+     "HTV311FRF",
+     "HTV345FRF",
+     "HTV405FRF",
+     "HTV445FRF",
+     "HWS094WB-V2",
+     "HWS578WRF",
+     "HWS578WRF-V8",
+     "HWS616WB-V1",
+     "HWS616WB-V2",
+     "HWS616WRF"
+    ]
+   },
+   {
+    "layout": {
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HCS021FRF",
+     "HCS024FRF",
+     "HCS026FRF",
+     "HCS030FRF",
+     "HTP149FRF",
+     "HTP149W",
+     "HTP159W",
+     "HTV224B"
+    ]
+   },
+   {
+    "layout": {
+     "length": 2,
+     "unit": 1
+    },
+    "models": [
+     "HTV213FRF"
+    ]
+   }
+  ],
+  "STA_TEM": [
+   {
+    "layout": {
+     "decimal": 1,
+     "length": 2,
+     "unit": 10
+    },
+    "models": [
+     "HCS005FRF",
+     "HCS014ARF",
+     "HCS015ARF",
+     "HCS015ARF+",
+     "HCS021FRF",
+     "HCS0528ARF",
+     "HCS0530THO",
+     "HCS0600ARF",
+     "HCS596WB",
+     "HCS596WB-V4",
+     "HCS666FRF-X",
+     "HCS701B",
+     "HCS702B",
+     "HCS702B-V1",
+     "HCS706ARF",
+     "HCS802ARF",
+     "HCS888ARF-V1",
+     "HWS094WB-V2",
+     "HWS578WRF",
+     "HWS578WRF-V8",
+     "HWS616WB-V1",
+     "HWS616WB-V2",
+     "HWS616WRF"
+    ]
+   },
+   {
+    "layout": {
+     "length": 2,
+     "unit": 10
+    },
+    "models": [
+     "HWS094WB-V2"
+    ]
+   }
+  ],
+  "STA_TOTAL_RAIN": [
+   {
+    "layout": {
+     "length": 4,
+     "unit": 1
+    },
+    "models": [
+     "HCS012ARF"
+    ]
+   }
+  ],
+  "STA_TOTAL_TODAY": [
+   {
+    "layout": {
+     "decimal": 1,
+     "length": 4,
+     "unit": 16
+    },
+    "models": [
+     "BZ501FRF",
+     "BZ501FRF_V2",
+     "BZ601FRF",
+     "HCS008FRF",
+     "HCS030FRF",
+     "HCS048B"
+    ]
+   }
+  ],
+  "STA_TREND": [
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 0,
+       "name": "temperature"
+      },
+      {
+       "mask": 2,
+       "name": "humidity"
+      },
+      {
+       "mask": 4,
+       "name": "press"
+      }
+     ],
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HCS015ARF",
+     "HCS0530THO",
+     "HCS0600ARF",
+     "HCS666FRF-X",
+     "HCS802ARF"
+    ]
+   },
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 3,
+       "name": "temperature"
+      },
+      {
+       "mask": 12,
+       "name": "humidity"
+      },
+      {
+       "mask": 48,
+       "name": "press"
+      }
+     ],
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HCS014ARF",
+     "HCS0528ARF",
+     "HCS596WB",
+     "HCS596WB-V4",
+     "HCS701B",
+     "HCS702B",
+     "HCS702B-V1",
+     "HCS706ARF",
+     "HCS888ARF-V1",
+     "HWS094WB-V2",
+     "HWS578WRF",
+     "HWS578WRF-V8",
+     "HWS616WB-V1",
+     "HWS616WB-V2",
+     "HWS616WRF"
+    ]
+   }
+  ],
+  "STA_TS_DET": [
+   {
+    "layout": {
+     "length": 4,
+     "unit": 1
+    },
+    "models": [
+     "HIC1200W",
+     "HIC1204W",
+     "HIC1208W",
+     "HIC406B",
+     "HIC801W",
+     "HIC819W-4",
+     "HIC819W-6"
+    ]
+   }
+  ],
+  "STA_VFLOW": [
+   {
+    "layout": {
+     "length": 4,
+     "unit": 1
+    },
+    "models": [
+     "HCS008FRF",
+     "HCS030FRF",
+     "HCS048B"
+    ]
+   }
+  ],
+  "STA_VOLTAGE": [
+   {
+    "layout": {
+     "length": 4,
+     "unit": 1
+    },
+    "models": [
+     "HTV143WRFE",
+     "HTV143WRFE-V7"
+    ]
+   }
+  ],
+  "STA_WATER_TOTAL": [
+   {
+    "layout": {
+     "decimal": 1,
+     "length": 4,
+     "unit": 16
+    },
+    "models": [
+     "HCS008FRF",
+     "HCS030FRF",
+     "HCS048B"
+    ]
+   }
+  ],
+  "STA_WATER_ZONES": [
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 0,
+       "name": "zone_code"
+      },
+      {
+       "mask": 8,
+       "name": "zone_list"
+      },
+      {
+       "mask": 16,
+       "name": "ext_zone"
+      }
+     ],
+     "length": 4,
+     "unit": 1
+    },
+    "models": [
+     "HIC406B",
+     "HIC819W-6"
+    ]
+   },
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 15,
+       "name": "OPEN_ZONE"
+      },
+      {
+       "mask": 240,
+       "name": "CLOSE_ZONE"
+      },
+      {
+       "mask": 65280,
+       "name": "CLOSED_ZONE"
+      },
+      {
+       "mask": 4278190080,
+       "name": "EXT_ZONE"
+      }
+     ],
+     "length": 4,
+     "unit": 1
+    },
+    "models": [
+     "HIC1200W",
+     "HIC1204W",
+     "HIC1208W"
+    ]
+   },
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 15,
+       "name": "OPEN_ZONE"
+      },
+      {
+       "mask": 240,
+       "name": "CLOSE_ZONE"
+      },
+      {
+       "mask": 65280,
+       "name": "PLAN_ZONE_LIST"
+      },
+      {
+       "mask": 16711680,
+       "name": "CLOSED_ZONE_LIST"
+      },
+      {
+       "mask": 4278190080,
+       "name": "SOAK_ZONE_LIST"
+      }
+     ],
+     "length": 4,
+     "unit": 1
+    },
+    "models": [
+     "HIC801W"
+    ]
+   },
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 15,
+       "name": "OPEN_ZONE"
+      },
+      {
+       "mask": 240,
+       "name": "CLOSE_ZONE"
+      },
+      {
+       "mask": 65280,
+       "name": "PLAN_ZONE_LIST"
+      },
+      {
+       "mask": 4278190080,
+       "name": "SOAK_ZONE_LIST"
+      },
+      {
+       "mask": 16711680,
+       "name": "CLOSED_ZONE_LIST"
+      }
+     ],
+     "length": 4,
+     "unit": 1
+    },
+    "models": [
+     "HIC819W-4"
+    ]
+   }
+  ],
+  "STA_WATER_ZONES1": [
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 255,
+       "name": "OPEN_ZONE"
+      },
+      {
+       "mask": 65280,
+       "name": "CLOSE_ZONE"
+      }
+     ],
+     "length": 2,
+     "unit": 1
+    },
+    "models": [
+     "HIC1200W",
+     "HIC1204W",
+     "HIC1208W"
+    ]
+   }
+  ],
+  "STA_WATER_ZONES2": [
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 1,
+       "name": "ZONE1"
+      },
+      {
+       "mask": 2,
+       "name": "ZONE2"
+      },
+      {
+       "mask": 4,
+       "name": "ZONE3"
+      },
+      {
+       "mask": 8,
+       "name": "ZONE4"
+      },
+      {
+       "mask": 16,
+       "name": "ZONE5"
+      },
+      {
+       "mask": 32,
+       "name": "ZONE6"
+      },
+      {
+       "mask": 64,
+       "name": "ZONE7"
+      },
+      {
+       "mask": 128,
+       "name": "ZONE8"
+      },
+      {
+       "mask": 256,
+       "name": "ZONE9"
+      },
+      {
+       "mask": 512,
+       "name": "ZONE10"
+      },
+      {
+       "mask": 1024,
+       "name": "ZONE11"
+      },
+      {
+       "mask": 2048,
+       "name": "ZONE12"
+      },
+      {
+       "mask": 4096,
+       "name": "ZONE13"
+      },
+      {
+       "mask": 8192,
+       "name": "ZONE14"
+      },
+      {
+       "mask": 16384,
+       "name": "ZONE15"
+      },
+      {
+       "mask": 32768,
+       "name": "ZONE16"
+      }
+     ],
+     "length": 2,
+     "unit": 1
+    },
+    "models": [
+     "HIC1200W",
+     "HIC1204W",
+     "HIC1208W"
+    ]
+   }
+  ],
+  "STA_WATER_ZONES3": [
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 1,
+       "name": "ZONE1"
+      },
+      {
+       "mask": 2,
+       "name": "ZONE2"
+      },
+      {
+       "mask": 4,
+       "name": "ZONE3"
+      },
+      {
+       "mask": 8,
+       "name": "ZONE4"
+      },
+      {
+       "mask": 16,
+       "name": "ZONE5"
+      },
+      {
+       "mask": 32,
+       "name": "ZONE6"
+      },
+      {
+       "mask": 64,
+       "name": "ZONE7"
+      },
+      {
+       "mask": 128,
+       "name": "ZONE8"
+      },
+      {
+       "mask": 256,
+       "name": "ZONE9"
+      },
+      {
+       "mask": 512,
+       "name": "ZONE10"
+      },
+      {
+       "mask": 1024,
+       "name": "ZONE11"
+      },
+      {
+       "mask": 2048,
+       "name": "ZONE12"
+      },
+      {
+       "mask": 4096,
+       "name": "ZONE13"
+      },
+      {
+       "mask": 8192,
+       "name": "ZONE14"
+      },
+      {
+       "mask": 16384,
+       "name": "ZONE15"
+      },
+      {
+       "mask": 32768,
+       "name": "ZONE16"
+      }
+     ],
+     "length": 2,
+     "unit": 1
+    },
+    "models": [
+     "HIC1200W",
+     "HIC1204W",
+     "HIC1208W"
+    ]
+   }
+  ],
+  "STA_WATER_ZONES4": [
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 1,
+       "name": "ZONE1"
+      },
+      {
+       "mask": 2,
+       "name": "ZONE2"
+      },
+      {
+       "mask": 4,
+       "name": "ZONE3"
+      },
+      {
+       "mask": 8,
+       "name": "ZONE4"
+      },
+      {
+       "mask": 16,
+       "name": "ZONE5"
+      },
+      {
+       "mask": 32,
+       "name": "ZONE6"
+      },
+      {
+       "mask": 64,
+       "name": "ZONE7"
+      },
+      {
+       "mask": 128,
+       "name": "ZONE8"
+      },
+      {
+       "mask": 256,
+       "name": "ZONE9"
+      },
+      {
+       "mask": 512,
+       "name": "ZONE10"
+      },
+      {
+       "mask": 1024,
+       "name": "ZONE11"
+      },
+      {
+       "mask": 2048,
+       "name": "ZONE12"
+      },
+      {
+       "mask": 4096,
+       "name": "ZONE13"
+      },
+      {
+       "mask": 8192,
+       "name": "ZONE14"
+      },
+      {
+       "mask": 16384,
+       "name": "ZONE15"
+      },
+      {
+       "mask": 32768,
+       "name": "ZONE16"
+      }
+     ],
+     "length": 2,
+     "unit": 1
+    },
+    "models": [
+     "HIC1200W",
+     "HIC1204W",
+     "HIC1208W"
+    ]
+   }
+  ],
+  "STA_WKSTATE": [
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 0,
+       "name": "work_mode"
+      },
+      {
+       "mask": 4,
+       "name": "control_mode"
+      }
+     ],
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HIC406B"
+    ]
+   },
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 15,
+       "name": "work_mode",
+       "values": [
+        [
+         0,
+         "@state_off"
+        ],
+        [
+         1,
+         "@device_flush"
+        ]
+       ]
+      },
+      {
+       "mask": 240,
+       "name": "control_mode",
+       "values": [
+        [
+         1,
+         null
+        ],
+        [
+         2,
+         null
+        ],
+        [
+         3,
+         null
+        ],
+        [
+         4,
+         null
+        ],
+        [
+         5,
+         null
+        ],
+        [
+         6,
+         null
+        ],
+        [
+         7,
+         null
+        ],
+        [
+         8,
+         null
+        ],
+        [
+         9,
+         null
+        ]
+       ]
+      }
+     ],
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HTV113FRF-V4"
+    ]
+   },
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 15,
+       "name": "work_mode",
+       "values": [
+        [
+         0,
+         "@state_off"
+        ],
+        [
+         1,
+         "@dp_work_irrigation"
+        ],
+        [
+         2,
+         "@controller_mist"
+        ],
+        [
+         3,
+         "@controller_soak_mode"
+        ]
+       ]
+      },
+      {
+       "mask": 240,
+       "name": "control_mode",
+       "values": [
+        [
+         1,
+         null
+        ],
+        [
+         2,
+         null
+        ],
+        [
+         3,
+         null
+        ],
+        [
+         4,
+         null
+        ],
+        [
+         5,
+         null
+        ],
+        [
+         6,
+         null
+        ],
+        [
+         7,
+         null
+        ],
+        [
+         8,
+         null
+        ],
+        [
+         9,
+         null
+        ]
+       ]
+      }
+     ],
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HIC1200W",
+     "HIC1204W",
+     "HIC1208W"
+    ]
+   },
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 15,
+       "name": "work_mode",
+       "values": [
+        [
+         0,
+         "@state_off"
+        ],
+        [
+         1,
+         "@dp_work_irrigation"
+        ],
+        [
+         2,
+         "@controller_mist"
+        ],
+        [
+         3,
+         "@dp_work_cyclic"
+        ],
+        [
+         7,
+         "@dp_work_soaking"
+        ]
+       ]
+      },
+      {
+       "mask": 240,
+       "name": "control_mode",
+       "values": [
+        [
+         1,
+         null
+        ],
+        [
+         2,
+         null
+        ],
+        [
+         3,
+         null
+        ],
+        [
+         4,
+         null
+        ],
+        [
+         5,
+         null
+        ],
+        [
+         6,
+         null
+        ],
+        [
+         7,
+         null
+        ],
+        [
+         8,
+         null
+        ],
+        [
+         9,
+         null
+        ]
+       ]
+      }
+     ],
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HTV102B",
+     "HTV124LT",
+     "HTV311FRF",
+     "HTV345FRF",
+     "HTV445FRF"
+    ]
+   },
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 15,
+       "name": "work_mode",
+       "values": [
+        [
+         0,
+         "@state_off"
+        ],
+        [
+         1,
+         "@dp_work_irrigation"
+        ],
+        [
+         2,
+         "@dp_work_interval"
+        ],
+        [
+         3,
+         "@controller_soak_mode"
+        ]
+       ]
+      },
+      {
+       "mask": 240,
+       "name": "control_mode",
+       "values": [
+        [
+         1,
+         null
+        ],
+        [
+         2,
+         null
+        ],
+        [
+         3,
+         null
+        ],
+        [
+         4,
+         null
+        ],
+        [
+         5,
+         null
+        ],
+        [
+         6,
+         null
+        ],
+        [
+         7,
+         null
+        ],
+        [
+         8,
+         null
+        ],
+        [
+         9,
+         null
+        ]
+       ]
+      }
+     ],
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HIC801W",
+     "HIC819W-4",
+     "HIC819W-6"
+    ]
+   },
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 15,
+       "name": "work_mode",
+       "values": [
+        [
+         0,
+         "@state_off"
+        ],
+        [
+         1,
+         "@dp_work_irrigation"
+        ],
+        [
+         2,
+         "@dp_work_interval"
+        ],
+        [
+         3,
+         "@dp_work_cyclic"
+        ],
+        [
+         7,
+         "@dp_work_soaking"
+        ]
+       ]
+      },
+      {
+       "mask": 240,
+       "name": "control_mode",
+       "values": [
+        [
+         1,
+         null
+        ],
+        [
+         2,
+         null
+        ],
+        [
+         3,
+         null
+        ],
+        [
+         4,
+         null
+        ],
+        [
+         5,
+         null
+        ],
+        [
+         6,
+         null
+        ],
+        [
+         7,
+         null
+        ],
+        [
+         8,
+         null
+        ],
+        [
+         9,
+         null
+        ]
+       ]
+      }
+     ],
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HTP142FRF",
+     "HTV0537FRF",
+     "HTV0540FRF",
+     "HTV0542FRF",
+     "HTV103FRF",
+     "HTV107B",
+     "HTV107FRF",
+     "HTV113FRF",
+     "HTV124B",
+     "HTV143WRFE",
+     "HTV143WRFE-V7",
+     "HTV145FRF",
+     "HTV157B",
+     "HTV203FRF",
+     "HTV210B",
+     "HTV213FRF",
+     "HTV214FRF",
+     "HTV224FRF",
+     "HTV245FRF",
+     "HTV269FRF"
+    ]
+   },
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 15,
+       "name": "work_mode",
+       "values": [
+        [
+         0,
+         "@state_off"
+        ],
+        [
+         1,
+         "@dp_work_irrigation"
+        ],
+        [
+         2,
+         "@dp_work_interval"
+        ],
+        [
+         3,
+         "@dp_work_cyclic"
+        ],
+        [
+         7,
+         "@dp_work_soaking"
+        ]
+       ]
+      }
+     ],
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HTV124FRF",
+     "HTV224B",
+     "HTV405FRF"
+    ]
+   },
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 15,
+       "name": "work_mode",
+       "values": [
+        [
+         0,
+         "@state_off"
+        ],
+        [
+         1,
+         "@dp_work_irrigation"
+        ],
+        [
+         2,
+         "@dp_work_interval"
+        ]
+       ]
+      },
+      {
+       "mask": 240,
+       "name": "control_mode",
+       "values": [
+        [
+         1,
+         null
+        ],
+        [
+         2,
+         null
+        ],
+        [
+         3,
+         null
+        ],
+        [
+         4,
+         null
+        ],
+        [
+         5,
+         null
+        ],
+        [
+         6,
+         null
+        ],
+        [
+         7,
+         null
+        ],
+        [
+         8,
+         null
+        ],
+        [
+         9,
+         null
+        ]
+       ]
+      }
+     ],
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HTV0535FRF"
+    ]
+   },
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 15,
+       "name": "work_mode",
+       "values": [
+        [
+         0,
+         "@state_off"
+        ],
+        [
+         1,
+         "@dp_work_irrigation"
+        ],
+        [
+         3,
+         "@dp_work_cyclic"
+        ],
+        [
+         7,
+         "@dp_work_soaking"
+        ]
+       ]
+      },
+      {
+       "mask": 240,
+       "name": "control_mode",
+       "values": [
+        [
+         1,
+         null
+        ],
+        [
+         2,
+         null
+        ],
+        [
+         3,
+         null
+        ],
+        [
+         4,
+         null
+        ],
+        [
+         5,
+         null
+        ],
+        [
+         6,
+         null
+        ],
+        [
+         7,
+         null
+        ],
+        [
+         8,
+         null
+        ],
+        [
+         9,
+         null
+        ]
+       ]
+      }
+     ],
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HTP159W"
+    ]
+   },
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 15,
+       "name": "work_mode",
+       "values": [
+        [
+         0,
+         "@state_off"
+        ],
+        [
+         1,
+         "@state_on"
+        ]
+       ]
+      },
+      {
+       "mask": 240,
+       "name": "control_mode",
+       "values": [
+        [
+         0,
+         null
+        ],
+        [
+         1,
+         null
+        ],
+        [
+         2,
+         null
+        ],
+        [
+         3,
+         null
+        ],
+        [
+         4,
+         null
+        ],
+        [
+         5,
+         null
+        ],
+        [
+         6,
+         null
+        ],
+        [
+         7,
+         null
+        ],
+        [
+         8,
+         null
+        ],
+        [
+         9,
+         null
+        ],
+        [
+         10,
+         null
+        ],
+        [
+         11,
+         null
+        ]
+       ]
+      }
+     ],
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HCS003FRF",
+     "HWG004WRF"
+    ]
+   },
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 15,
+       "name": "work_mode",
+       "values": [
+        [
+         0,
+         "@state_off"
+        ],
+        [
+         1,
+         "@state_on"
+        ]
+       ]
+      },
+      {
+       "mask": 240,
+       "name": "control_mode",
+       "values": [
+        [
+         0,
+         null
+        ],
+        [
+         1,
+         null
+        ],
+        [
+         2,
+         null
+        ],
+        [
+         3,
+         null
+        ],
+        [
+         4,
+         null
+        ],
+        [
+         5,
+         null
+        ],
+        [
+         6,
+         null
+        ],
+        [
+         7,
+         null
+        ],
+        [
+         8,
+         null
+        ],
+        [
+         9,
+         null
+        ]
+       ]
+      }
+     ],
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HTP137FRF",
+     "HTP149FRF",
+     "HTP149W"
+    ]
+   },
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 15,
+       "name": "work_mode",
+       "values": [
+        [
+         0,
+         "@state_off"
+        ],
+        [
+         1,
+         "@state_on"
+        ]
+       ]
+      },
+      {
+       "mask": 240,
+       "name": "control_mode",
+       "values": [
+        [
+         1,
+         null
+        ],
+        [
+         2,
+         null
+        ],
+        [
+         3,
+         null
+        ],
+        [
+         4,
+         null
+        ],
+        [
+         5,
+         null
+        ],
+        [
+         6,
+         null
+        ],
+        [
+         7,
+         null
+        ],
+        [
+         8,
+         null
+        ],
+        [
+         9,
+         null
+        ]
+       ]
+      }
+     ],
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "HTP115FRF",
+     "HTP160FRF",
+     "HTP626FRF"
+    ]
+   },
+   {
+    "layout": {
+     "bits": [
+      {
+       "mask": 15,
+       "name": "work_mode",
+       "values": [
+        [
+         0,
+         "待机"
+        ],
+        [
+         1,
+         "灭蚊"
+        ],
+        [
+         2,
+         "自动"
+        ],
+        [
+         3,
+         "照明"
+        ],
+        [
+         4,
+         "灭蚊和照明"
+        ]
+       ]
+      },
+      {
+       "mask": 240,
+       "name": "control_mode",
+       "values": [
+        [
+         1,
+         null
+        ],
+        [
+         2,
+         null
+        ],
+        [
+         3,
+         null
+        ],
+        [
+         4,
+         null
+        ],
+        [
+         5,
+         null
+        ],
+        [
+         6,
+         null
+        ],
+        [
+         7,
+         null
+        ],
+        [
+         8,
+         null
+        ],
+        [
+         9,
+         null
+        ]
+       ]
+      }
+     ],
+     "length": 1,
+     "unit": 1
+    },
+    "models": [
+     "BZ501FRF",
+     "BZ501FRF_V2",
+     "BZ601FRF"
+    ]
+   }
+  ]
+ }
+}
