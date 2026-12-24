@@ -20,6 +20,16 @@ Search this list for the model number on your device. `Ctrl+F` / `Cmd+F` is your
 BZ501FRF, BZ501FRF_V2, BZ502FRF, BZ601FRF, BZ601WB, HCS003ARF, HCS003ARF-V1, HCS003FRF, HCS005FRF, HCS008FRF, HCS012ARF, HCS014ARF, HCS015ARF, HCS015ARF+, HCS016ARF, HCS021FRF, HCS024FRF, HCS026FRF, HCS027ARF, HCS030FRF, HCS044FRF, HCS0528ARF, HCS0530THO, HCS0565ARF, HCS0600ARF, HCS666FRF-X, HCS706ARF, HCS802ARF, HCS888ARF-V1, HGW007, HIC1200W, HIC1204W, HIC1208W, HIC1604W, HIC1608W, HIC1612W, HIC406B, HIC801W, HIC819W-4, HIC819W-6, HIC819W-8, HIS019WRF-V2, HIS019WRF-V3, HIS019WRF-V4, HPS551WRF, HTP115FRF, HTP137FRF, HTP142FRF, HTP149FRF, HTP149W, HTP159W, HTP160FRF, HTP626FRF, HTV0535FRF, HTV0537FRF, HTV0540FRF, HTV0542FRF, HTV102B, HTV103FRF, HTV107B, HTV107FRF, HTV113FRF, HTV113FRF-V4, HTV124B, HTV124FRF, HTV124LT, HTV143WRFE, HTV143WRFE-V7, HTV145FRF, HTV157B, HTV168FRF, HTV203FRF, HTV210B, HTV213FRF, HTV214FRF, HTV224B, HTV224FRF, HTV245FRF, HTV268FRF, HTV269FRF, HTV311FRF, HTV345FRF, HTV368FRF, HTV405FRF, HTV445FRF, HTV468FRF, HWG004WBRF-V2, HWG004WRF, HWG007SRF, HWG007WRF, HWG009WB, HWG023WBRF-V2, HWG023WRF, HWG023WRF-V6, HWG023WRF-V8, HWG040WLBRF, HWG043WB, HWG0538WRF, HWG068WLRF-V1, HWG068WRF, HWS019WRF-V2, HWS388WRF-V13, HWS388WRF-V7, HWS397WRF-V12, HWS397WRF-V8, HWS578WRF, HWS578WRF-V8, HWS616WRF, HWS765WRF-V1, W04, WG03, WG05, WG05E, WT-07W, WT-09W, WT-11W, WT-13W, WT-15R
 <!-- END SUPPORTED MODELS -->
 
+#### Recognised, but no valves yet
+
+These controllers are in the list above and will appear in Home Assistant, but without valves you can open or close. The device catalogue doesn't describe their zones yet, so there is nothing to build the valves from.
+
+<!-- BEGIN NO ZONES -->
+HIC1604W, HIC1608W, HIC1612W, HIC819W-8
+<!-- END NO ZONES -->
+
+If you own one, please [open an issue](https://github.com/brettmeyerowitz/homeassistant-homgar/issues) and attach diagnostics taken while a zone is running (Settings → Devices & services → HomGar → ⋮ → Download diagnostics).
+
 #### Not supported: Bluetooth-only sensors
 
 These report over Bluetooth directly to the RainPoint phone app. Their readings are cached on the phone and never reach RainPoint's servers, so a cloud integration has nothing to read — this one included. If you own one it will work normally in the app, and Home Assistant will show you no readings for it. That is not a fault in your setup and there is no configuration that fixes it.
