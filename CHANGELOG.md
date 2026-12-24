@@ -2,9 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
-## [3.1.3-beta.1] - 2026-12-20
+## [3.1.3] - 2026-12-24
+
+### ✨ Added
+- **Device catalogue refreshed** (`1790755216823` → `1797996399167`). Adds **5 models**, removes none: `HTV269FRF` (2-zone valve), `HWS765WRF-V1` (weather station), and `BZ501FRF_V2`, `BZ502FRF` and `BZ601WB` (mosquito killers). The supported list goes from 113 names to 118. None of the five has been tested on real hardware yet.
+  - All 73 payloads in the test corpus decode identically under the old and new catalogue. Valve ports, switch ports, duration unit and control endpoint are unchanged on every existing model.
 
 ### 🐛 Bug Fixes
+- **HIC1200W, HIC1204W and HIC1208W valves no longer go Unknown while watering.** A valve opened from Home Assistant showed Open, then Unknown at the next status update. These controllers report the running zone in a different field from the HIC801W, and the integration only read the older one. Reported in [#124](https://github.com/brettmeyerowitz/homeassistant-homgar/issues/124) by [@DiabolixZA](https://github.com/DiabolixZA).
+  - Confirmed against the reporter's own HIC1208W payload with zone 1 running. Zones above 1 follow the layout in the vendor catalogue and are not yet confirmed on that hardware.
+- **Multi-zone WiFi controllers show the right zone.** The field holds a zone number, but every model except the HIC801W read it as a bitmask, so zone 3 would have shown as zones 1 and 2.
+- **Session Duration now works on multi-zone WiFi controllers.** It is filled in for the running zone and reads 0 on the others. Previously it was never set from the controller's own status.
+- **`HCS702B` and `HWG007WRF` use their own catalogue entry.** Another model with the same display name was taking their place, which gave them the wrong product photo. Readings are unaffected. A photo that is already downloaded stays until its file is removed from `homgar_images` in the Home Assistant config folder.
 - **Sensors no longer freeze while the RainPoint app is closed.** The cloud only keeps the current values that `multipleDeviceStatus` returns up to date while somebody is subscribed to the hub. The app subscribes when it opens. With no subscriber, values freeze for hours, even though the app's charts keep every reading. Diagnosed by [@scampos1968](https://github.com/scampos1968) on [#19](https://github.com/brettmeyerowitz/homeassistant-homgar/issues/19): one `subscribeStatus` call keeps the values fresh for 16–32 minutes.
   - The integration already called `subscribeStatus` every ~8.5 minutes, but only as part of the MQTT renewal chain, and three things could stop that chain for good until a reload: a failed subscribe at startup (the integration fell back to stored credentials and scheduled no renewal), a renewal reply with no `expire` field, and any setup where MQTT never started.
   - A **subscription keepalive** now runs every 5 minutes whatever state MQTT is in. If the last successful subscribe is more than 10 minutes old, it renews the MQTT client (which restarts the renewal chain), or subscribes directly when there is no MQTT client. That keeps the longest gap between subscribes at 15 minutes, inside the 16-minute floor.
