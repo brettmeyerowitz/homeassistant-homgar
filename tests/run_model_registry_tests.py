@@ -83,5 +83,29 @@ check(
     f"got {sorted(k for k in decoded if k.startswith('port_'))}",
 )
 
+print("\n🧪 issue #124 — the zone field holds a zone number, not a bitmask")
+
+# Synthetic: real frames with only the zone number changed. No running capture
+# exists yet for these models beyond HIC1208W zone 1, where a zone number and a
+# bitmask read the same.
+ZONE_FRAMES = {
+    "HIC1208W": "10#E5{z:02X}0010FBFFFF0000D821AF84030000B70EA12E1B8800E90100ED0000F10000",
+    "HIC1200W": "10#E5{z:02X}0010FBFFFF0000D821AF84030000B70EA12E1B8800E90100ED0000F10000",
+    "HIC819W-6": "10#108800AF84030000B70EA12E1BD821F7{z:02X}000000F9FF00",
+}
+for model, frame in ZONE_FRAMES.items():
+    ports = get_valve_ports(model)
+    for zone in [0, *ports]:
+        got = decode_payload(model, frame.format(z=zone))
+        running = [p for p in ports if got.get(f"port_{p}", {}).get("is_watering")]
+        timed = [p for p in ports if got.get(f"port_{p}", {}).get("current_session_duration")]
+        want = [zone] if zone else []
+        check(
+            f"{model} zone {zone or 'none'} running",
+            running == want and timed == want
+            and all(f"port_{p}" in got for p in ports),
+            f"running={running} timed={timed}",
+        )
+
 print(f"\n{PASS} passed, {FAIL} failed")
 sys.exit(1 if FAIL else 0)

@@ -17,6 +17,7 @@ This document tracks the real payload samples currently represented in the publi
 | HCS0565ARF | 2 | GitHub issue #23 |
 | HIC801W | 9 | GitHub issue #20 and live captures |
 | HIC819W-6 | 1 | live capture |
+| HIC1208W | 1 | reporter diagnostics (issue #124) |
 | HTP115FRF | 1 | GitHub issue #31 |
 | HTP159W | 1 | 1 unverified |
 | HTV0537FRF | 2 | GitHub issue #26 |

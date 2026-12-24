@@ -1156,6 +1156,25 @@ def _decode_port(entries: list[dict], dp_index: dict[int, dict],
     return result
 
 
+def _find_active_zone_entry(entries: list[dict], model_dict: dict) -> dict | None:
+    """Return the entry holding the running zone of a multi-zone hub.
+
+    HIC801W reports it in STA_WATER_ZONES. HIC1208W sends STA_WATER_ZONES1
+    instead, although its catalogue row lists both (issue #124). Only fields the
+    model declares are considered: that second type code means maximum
+    temperature on other devices.
+    """
+    dp_codes = {dp.get("identity"): dp.get("dpCode") for dp in model_dict.get("dp", [])}
+    for identity in ("STA_WATER_ZONES", "STA_WATER_ZONES1"):
+        dp_code = dp_codes.get(identity)
+        if dp_code is None:
+            continue
+        for e in entries:
+            if e["type_code"] == dp_code:
+                return e
+    return None
+
+
 # ---------------------------------------------------------------------------
 # Public API
 # ---------------------------------------------------------------------------
@@ -1225,36 +1244,24 @@ def decode_payload(model: str, status_param: str,
                     if port_data:
                         sensor_data[f"port_{p}"] = port_data
 
-            # Bitmask hub (e.g. HIC801W): STA_WATER_ZONES byte encodes zone states.
+            # Multi-zone hub (e.g. HIC801W): one zone field describes every zone.
             # These devices have z8=False so the per-port branch above is skipped;
             # handle them here regardless of z8.
             if port_number > 1:
-                wz_dpcode = next((
-                    dp["dpCode"] for dp in model_dict.get("dp", [])
-                    if dp.get("identity") == "STA_WATER_ZONES"
-                ), None)
-                wz_entries = []
-                if wz_dpcode is not None:
-                    wz_entries = [e for e in entries if e["type_code"] == wz_dpcode]
-                if wz_entries:
-                    # TLV type_value[0] is the header byte; the actual 4-byte
-                    # WATER_ZONES payload starts at index 1.
-                    zone_byte = wz_entries[0]["type_value"][1] & 0xFF if len(wz_entries[0]["type_value"]) > 1 else 0
-                    # HIC801W reports the active zone as an ordinal in the
-                    # first payload byte: 0=all off, 1..8=that exact zone on.
-                    if model == "HIC801W":
-                        bitmask = 0 if zone_byte == 0 else (1 << (zone_byte - 1)) if 1 <= zone_byte <= port_number else 0
-                    else:
-                        bitmask = zone_byte
+                zone_entry = _find_active_zone_entry(entries, model_dict)
+                if zone_entry is not None:
+                    # type_value[0] is the header byte. The next byte is the
+                    # number of the running zone, 0 when none is: zones run one
+                    # at a time, so this is not a bitmask.
+                    active_zone = zone_entry["type_value"][1] if len(zone_entry["type_value"]) > 1 else 0
+                    duration = _dec_duration(entries, dp_index)
                     for p in range(1, port_number + 1):
-                        port_key = f"port_{p}"
-                        active = bool(bitmask & (1 << (p - 1)))
-                        if port_key not in sensor_data:
-                            sensor_data[port_key] = {}
-                        if "is_watering" not in sensor_data[port_key]:
-                            sensor_data[port_key]["is_watering"] = active
-                        if "valve_state" not in sensor_data[port_key]:
-                            sensor_data[port_key]["valve_state"] = "irrigation" if active else "idle"
+                        active = p == active_zone
+                        port_data = sensor_data.setdefault(f"port_{p}", {})
+                        port_data.setdefault("is_watering", active)
+                        port_data.setdefault("valve_state", "irrigation" if active else "idle")
+                        if duration is not None:
+                            port_data.setdefault("current_session_duration", duration if active else 0)
 
     except Exception as exc:
         _LOGGER.exception("decode_payload error for model=%s: %s", model, exc)
