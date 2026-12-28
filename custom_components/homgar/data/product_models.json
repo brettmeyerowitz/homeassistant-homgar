@@ -2,7 +2,7 @@
   "code": 0,
   "msg": "SUCCESS",
   "data": {
-    "version": 1797996399167,
+    "version": 1798193703374,
     "models": [
       {
         "productCode": 34,
@@ -28017,7 +28017,7 @@
             "dpPort": 0,
             "dpDef": "680",
             "require": "0",
-            "endpoint": 15,
+            "endpoint": 6,
             "dpLen": 2,
             "dpFlags": 33,
             "dpDataType": "S16",
@@ -28791,7 +28791,7 @@
             "dpPort": 0,
             "dpDef": "680",
             "require": "0",
-            "endpoint": 15,
+            "endpoint": 6,
             "dpLen": 2,
             "dpFlags": 33,
             "dpDataType": "S16",
@@ -31791,5 +31791,5 @@
     "replaceGroups": [],
     "codePushKeys": []
   },
-  "ts": 1798132676146
+  "ts": 1798443034117
 }

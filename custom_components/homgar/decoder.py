@@ -835,10 +835,13 @@ _LEGACY_HUB_HEADER_PCODES = frozenset({1, 3, 6, 74})
 _LEGACY_BATTERY_STATUS_TO_PCT = {
     # A legacy header never carries a battery percentage, only a status: 1 is
     # normal and 2 is low, which is the flip Dean confirmed against the app on
-    # HTV245FRF payloads. Zero means the device sent no battery information at
-    # all and must not be reported as an empty battery.
+    # HTV245FRF payloads. The vendor catalogue also lists 3: "low" on models
+    # with no 2 (the HCS0xxARF sensors), and a second low state on the rest.
+    # Zero means the device sent no battery information at all and must not be
+    # reported as an empty battery.
     1: 100,
     2: 10,
+    3: 10,
 }
 
 

@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.1.4] - 2026-12-28
+
+### 🐛 Bug Fixes
+- **Low battery now shows on sensors that report it as status 3.** 12 models, including `HCS012ARF`, `HCS014ARF` and `HCS016ARF`, use 3 for a low battery. When it arrived in the older text format, the battery reading was left out instead of showing 10%. The newer format already handled it.
+  - The meaning comes from the vendor catalogue. No real text-format payload with status 3 has been captured yet.
+
+### 🔧 Changed
+- **Device catalogue refreshed** (`1797996399167` → `1798193703374`). No models added or removed. The only change is an internal number on the temperature field of `HCS701B` and `HCS702B`, which the integration does not use, so readings are unaffected.
+
 ## [3.1.3] - 2026-12-24
 
 ### ✨ Added

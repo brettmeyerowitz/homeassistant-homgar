@@ -235,6 +235,15 @@ check("no phantom battery", r.get("battery_level") is None, str(r.get("battery_l
 dean_bat = decode_payload("HCS012ARF", "1,0,1;R=100(0/70/100)")
 check("battery reported when the slot carries a status",
       dean_bat.get("battery_level") == 100, str(dean_bat.get("battery_level")))
+# The vendor catalogue gives this gauge only two battery states: 1 normal and
+# 3 low. Made-up payloads: no real legacy one with status 3 has been captured.
+low_bat = decode_payload("HCS012ARF", "1,0,3;R=100(0/70/100)")
+check("status 3 reports a low battery",
+      low_bat.get("battery_level") == 10 and low_bat.get("battery_status") == "low",
+      f"{low_bat.get('battery_level')} / {low_bat.get('battery_status')}")
+unknown_bat = decode_payload("HCS012ARF", "1,0,9;R=100(0/70/100)")
+check("a status the catalogue does not list is not guessed at",
+      unknown_bat.get("battery_level") is None, str(unknown_bat.get("battery_level")))
 # Issue #92: the legacy header's third field is the battery status slot, not an
 # RSSI - every genuine legacy RSSI sits in the second field and is negative.
 # Reading it as dBm gave this gauge a phantom "0 dBm" sensor the HomGar app
